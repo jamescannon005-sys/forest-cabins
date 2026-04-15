@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Woodland Retreats — Forest Cabin Rentals in the US &amp; UK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest-deep: #0d1f0d;
+      --forest-mid: #1e3a1e;
+      --forest-light: #2d5a2d;
+      --forest-pale: #4a8c4a;
+      --earth-dark: #3d2b1f;
+      --earth-mid: #6b4c35;
+      --earth-warm: #9a7450;
+      --earth-light: #c4a882;
+      --cream: #f5f0e8;
+      --cream-light: #faf7f2;
+      --cream-dark: #e8dfd0;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --text-dark: #1a1a1a;
+      --text-mid: #4a4535;
+      --text-light: #7a7565;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 8px 30px rgba(0,0,0,0.12);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.18);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.5rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    nav.scrolled {
+      background: rgba(13, 31, 13, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 1rem 5%;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.35);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(245,240,232,0.82);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--earth-dark) !important;
+      padding: 0.6rem 1.4rem !important;
+      border-radius: 30px;
+      font-weight: 600 !important;
+      text-transform: none !important;
+      letter-spacing: 0.02em !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light) !important;
+      transform: translateY(-1px);
+      color: var(--earth-dark) !important;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1001;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1920&q=85');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      transition: transform 9s ease-out;
+    }
+
+    .hero-bg.loaded { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(10,24,10,0.30) 0%,
+        rgba(10,24,10,0.58) 55%,
+        rgba(10,24,10,0.78) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      color: var(--cream);
+      max-width: 820px;
+      padding: 0 2rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid rgba(201,168,76,0.45);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.2rem;
+      border-radius: 30px;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.3rem;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.45);
+    }
+
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: rgba(245,240,232,0.82);
+      max-width: 520px;
+      margin: 0 auto 2.8rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--earth-dark);
+      padding: 0.95rem 2.3rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      padding: 0.95rem 2.3rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(245,240,232,0.48);
+      transition: all 0.3s;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cream);
+      background: rgba(245,240,232,0.1);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(245,240,232,0.5);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      animation: scrollBounce 2.5s ease-in-out infinite;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, rgba(245,240,232,0.5), transparent);
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ─── Shared section styles ─── */
+    section { overflow: hidden; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 560px;
+      line-height: 1.8;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+    .reveal-delay-4 { transition-delay: 0.48s; }
+
+    /* ─── Stats Bar ─── */
+    .stats-bar {
+      background: var(--forest-mid);
+      padding: 1.75rem 5%;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.6);
+      margin-top: 0.3rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── About ─── */
+    .about {
+      padding: 9rem 0;
+      background: var(--cream-light);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-images { position: relative; }
+
+    .about-img-main {
+      border-radius: var(--radius-lg);
+      height: 540px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-img-main img {
+      height: 100%;
+      transition: transform 0.65s ease;
+    }
+
+    .about-img-main:hover img { transform: scale(1.04); }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: -2.5rem;
+      right: -2rem;
+      width: 44%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 210px;
+      box-shadow: var(--shadow-lg);
+      border: 5px solid var(--cream-light);
+    }
+
+    .about-img-accent img { height: 100%; }
+
+    .about-text .section-subtitle { margin-bottom: 2rem; }
+
+    .location-pills {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--cream-dark);
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+
+    .pill-flag { font-size: 1.1rem; }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--forest-light);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .feature-text h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-text p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+
+    /* ─── Cabins ─── */
+    .cabins {
+      padding: 9rem 0;
+      background: var(--cream);
+    }
+
+    .cabins-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      background: var(--cream-dark);
+      border-radius: 50px;
+      padding: 0.3rem;
+      gap: 0.2rem;
+    }
+
+    .filter-tab {
+      padding: 0.55rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: var(--text-mid);
+      border: none;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .filter-tab.active {
+      background: var(--forest-mid);
+      color: var(--cream);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-tab:hover:not(.active) {
+      background: rgba(0,0,0,0.07);
+      color: var(--text-dark);
+    }
+
+    .cabins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .cabin-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.3s ease;
+      cursor: pointer;
+    }
+
+    .cabin-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cabin-img {
+      height: 250px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cabin-img img {
+      height: 100%;
+      transition: transform 0.65s ease;
+    }
+
+    .cabin-card:hover .cabin-img img { transform: scale(1.07); }
+
+    .cabin-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(13,31,13,0.88);
+      backdrop-filter: blur(6px);
+      color: var(--cream);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    .cabin-favorite {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255,255,255,0.92);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .cabin-favorite:hover { transform: scale(1.18); }
+
+    .cabin-info { padding: 1.6rem; }
+
+    .cabin-location {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .cabin-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .cabin-desc {
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+      margin-bottom: 1.3rem;
+    }
+
+    .cabin-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--cream-dark);
+    }
+
+    .cabin-price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--forest-light);
+    }
+
+    .cabin-price span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-light);
+    }
+
+    .cabin-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      font-weight: 500;
+    }
+
+    .cabin-rating .star { color: var(--gold); }
+
+    /* ─── Amenities ─── */
+    .amenities {
+      padding: 9rem 0;
+      background: var(--forest-deep);
+      position: relative;
+    }
+
+    .amenities::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1920&q=55');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+    }
+
+    .amenities .section-inner { position: relative; }
+    .amenities .section-label { color: var(--gold-light); }
+    .amenities .section-title { color: var(--cream); }
+    .amenities .section-subtitle { color: rgba(245,240,232,0.62); margin-bottom: 4rem; }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .amenity-card {
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 2.2rem 1.6rem;
+      text-align: center;
+      transition: all 0.4s;
+      backdrop-filter: blur(4px);
+    }
+
+    .amenity-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-5px);
+    }
+
+    .amenity-icon {
+      font-size: 2.3rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .amenity-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--cream);
+      margin-bottom: 0.55rem;
+    }
+
+    .amenity-desc {
+      font-size: 0.8rem;
+      color: rgba(245,240,232,0.52);
+      line-height: 1.65;
+    }
+
+    /* ─── Testimonials ─── */
+    .testimonials {
+      padding: 9rem 0;
+      background: var(--cream-light);
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 4.5rem;
+    }
+
+    .testimonials-header .section-subtitle {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .testimonials-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 5.5rem;
+      color: var(--gold);
+      opacity: 0.18;
+      position: absolute;
+      top: 0.4rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 0.15rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1.75rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .author-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .author-meta {
+      font-size: 0.76rem;
+      color: var(--text-light);
+      margin-top: 0.1rem;
+    }
+
+    /* ─── Booking ─── */
+    .booking {
+      padding: 9rem 0;
+      background: var(--cream);
+    }
+
+    .booking-container {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .booking-info .section-subtitle { margin-bottom: 2.75rem; }
+
+    .booking-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .booking-highlight {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1.1rem 1.3rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s;
+    }
+
+    .booking-highlight:hover { transform: translateX(4px); }
+
+    .highlight-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+    .highlight-text h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .highlight-text p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .booking-form {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .booking-form h3 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+
+    .form-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      margin-bottom: 2.25rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.3rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    input, select, textarea {
+      padding: 0.82rem 1rem;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--cream-light);
+      transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+      outline: none;
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7565' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--forest-light);
+      box-shadow: 0 0 0 3px rgba(45,90,45,0.1);
+      background: var(--white);
+    }
+
+    textarea { resize: vertical; min-height: 82px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--forest-mid);
+      color: var(--cream);
+      padding: 1.05rem;
+      border-radius: 9px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.02em;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      background: var(--forest-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(30,58,30,0.35);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--text-light);
+      margin-top: 1rem;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--forest-deep);
+      color: var(--cream);
+      padding: 5.5rem 5% 2.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.6fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand .nav-logo {
+      font-size: 1.65rem;
+      display: block;
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-desc {
+      font-size: 0.875rem;
+      color: rgba(245,240,232,0.52);
+      line-height: 1.8;
+      max-width: 290px;
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.3s;
+      color: rgba(245,240,232,0.65);
+    }
+
+    .social-link:hover {
+      background: var(--gold);
+      color: var(--earth-dark);
+      transform: translateY(-3px);
+    }
+
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-bottom: 1.4rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      font-size: 0.875rem;
+      color: rgba(245,240,232,0.65);
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.875rem;
+      color: rgba(245,240,232,0.65);
+    }
+
+    .contact-item .icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2.25rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.3);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .footer-bottom-links a {
+      color: rgba(245,240,232,0.3);
+      transition: color 0.3s;
+    }
+
+    .footer-bottom-links a:hover { color: rgba(245,240,232,0.65); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1100px) {
+      .cabins-grid { grid-template-columns: repeat(2, 1fr); }
+      .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .booking-container { grid-template-columns: 1fr; gap: 3.5rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(13,31,13,0.98);
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        z-index: 999;
+      }
+
+      .nav-links.open a {
+        font-size: 1.6rem;
+        color: var(--cream);
+        letter-spacing: 0.05em;
+      }
+
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-accent { display: none; }
+      .about-img-main { height: 380px; }
+
+      .cabins-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .cabins-header { flex-direction: column; align-items: flex-start; }
+
+      .testimonials-track { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+
+      .form-row { grid-template-columns: 1fr; }
+      .booking-form { padding: 2rem 1.5rem; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 520px) {
+      .amenities-grid { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+      .stats-inner { gap: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Woodland<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#cabins">Cabins</a></li>
+      <li><a href="#amenities">Amenities</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🌿 US &amp; UK Forest Retreats</div>
+      <h1>Escape to the<br><em>Ancient Forest</em></h1>
+      <p class="hero-sub">Handpicked cabin retreats in the world's most breathtaking woodlands — where silence is the luxury.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary">Book Your Stay</a>
+        <a href="#cabins" class="btn-outline">Explore Cabins</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <div class="stat-number">42+</div>
+        <div class="stat-label">Private Cabins</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number">2,800+</div>
+        <div class="stat-label">Happy Guests</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number">4.96</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Countries</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-images reveal">
+          <div class="about-img-main">
+            <img
+              src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=85"
+              alt="Cosy cabin interior with fireplace"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-img-accent">
+            <img
+              src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=400&q=80"
+              alt="Morning mist through forest trees"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="about-text reveal reveal-delay-2">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">Where the Forest<br>Becomes Home</h2>
+          <p class="section-subtitle">We believe the best holidays happen far from the noise — tucked between ancient trees, beside still water, under a sky full of stars. Woodland Retreats curates the finest forest cabins across the United States and the United Kingdom.</p>
+          <div class="location-pills">
+            <div class="pill"><span class="pill-flag">🇺🇸</span> United States</div>
+            <div class="pill"><span class="pill-flag">🇬🇧</span> United Kingdom</div>
+            <div class="pill">🌲 14 Forest Regions</div>
+          </div>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="feature-icon">🏡</div>
+              <div class="feature-text">
+                <h4>Handpicked Properties</h4>
+                <p>Every cabin is personally vetted for quality and character.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-icon">🔒</div>
+              <div class="feature-text">
+                <h4>Private &amp; Exclusive</h4>
+                <p>No shared spaces. Your retreat is entirely your own.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-icon">🌱</div>
+              <div class="feature-text">
+                <h4>Eco-Conscious</h4>
+                <p>Solar power, rainwater systems &amp; low-impact stays.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-icon">📞</div>
+              <div class="feature-text">
+                <h4>24/7 Concierge</h4>
+                <p>We're always here if you need anything at all.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cabins -->
+  <section class="cabins" id="cabins">
+    <div class="section-inner">
+      <div class="cabins-header">
+        <div>
+          <span class="section-label reveal">Featured Cabins</span>
+          <h2 class="section-title reveal reveal-delay-1">Find Your Perfect Retreat</h2>
+        </div>
+        <div class="filter-tabs reveal reveal-delay-2">
+          <button class="filter-tab active" data-filter="all">All Cabins</button>
+          <button class="filter-tab" data-filter="us">🇺🇸 United States</button>
+          <button class="filter-tab" data-filter="uk">🇬🇧 United Kingdom</button>
+        </div>
+      </div>
+
+      <div class="cabins-grid">
+
+        <!-- US 1 -->
+        <div class="cabin-card reveal" data-location="us">
+          <div class="cabin-img">
+            <img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=700&q=80" alt="Pine Ridge Lodge" loading="lazy" />
+            <div class="cabin-badge">🇺🇸 Pacific Northwest</div>
+            <div class="cabin-favorite" role="button" aria-label="Save to favourites">🤍</div>
+          </div>
+          <div class="cabin-info">
+            <div class="cabin-location">📍 Olympic National Forest, Washington</div>
+            <div class="cabin-name">Pine Ridge Lodge</div>
+            <p class="cabin-desc">A secluded timber lodge nestled deep in ancient evergreens. Floor-to-ceiling windows frame a cathedral of pines, with a hot tub perched above the ravine.</p>
+            <div class="cabin-footer">
+              <div class="cabin-price">$385 <span>/ night</span></div>
+              <div class="cabin-rating"><span class="star">★</span> 4.98 <span style="font-weight:400;color:var(--text-light)">(124)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- US 2 -->
+        <div class="cabin-card reveal reveal-delay-1" data-location="us">
+          <div class="cabin-img">
+            <img src="https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?auto=format&fit=crop&w=700&q=80" alt="Lakewood Hollow" loading="lazy" />
+            <div class="cabin-badge">🇺🇸 Great Smoky Mountains</div>
+            <div class="cabin-favorite" role="button" aria-label="Save to favourites">🤍</div>
+          </div>
+          <div class="cabin-info">
+            <div class="cabin-location">📍 Asheville, North Carolina</div>
+            <div class="cabin-name">Lakewood Hollow</div>
+            <p class="cabin-desc">Perched above a glassy mountain lake, this A-frame gem blends rustic charm with Scandinavian minimalism. Wake to mist rising off still water each morning.</p>
+            <div class="cabin-footer">
+              <div class="cabin-price">$295 <span>/ night</span></div>
+              <div class="cabin-rating"><span class="star">★</span> 4.95 <span style="font-weight:400;color:var(--text-light)">(87)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- US 3 -->
+        <div class="cabin-card reveal reveal-delay-2" data-location="us">
+          <div class="cabin-img">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=700&q=80" alt="Sierra Pines Hideaway" loading="lazy" />
+            <div class="cabin-badge">🇺🇸 Sierra Nevada</div>
+            <div class="cabin-favorite" role="button" aria-label="Save to favourites">🤍</div>
+          </div>
+          <div class="cabin-info">
+            <div class="cabin-location">📍 Lake Tahoe, California</div>
+            <div class="cabin-name">Sierra Pines Hideaway</div>
+            <p class="cabin-desc">High-altitude seclusion at 7,000 feet. A crackling stone fireplace, wraparound deck, and the Milky Way overhead. Ski-in proximity in winter.</p>
+            <div class="cabin-footer">
+              <div class="cabin-price">$445 <span>/ night</span></div>
+              <div class="cabin-rating"><span class="star">★</span> 4.97 <span style="font-weight:400;color:var(--text-light)">(203)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UK 1 -->
+        <div class="cabin-card reveal" data-location="uk">
+          <div class="cabin-img">
+            <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80" alt="Thistle Wood Bothy" loading="lazy" />
+            <div class="cabin-badge">🇬🇧 Scottish Highlands</div>
+            <div class="cabin-favorite" role="button" aria-label="Save to favourites">🤍</div>
+          </div>
+          <div class="cabin-info">
+            <div class="cabin-location">📍 Cairngorms National Park, Scotland</div>
+            <div class="cabin-name">Thistle Wood Bothy</div>
+            <p class="cabin-desc">A beautifully restored highland bothy on the edge of a Scots pine forest. Red squirrels at breakfast, golden eagles at dusk. Utterly off-grid.</p>
+            <div class="cabin-footer">
+              <div class="cabin-price">£275 <span>/ night</span></div>
+              <div class="cabin-rating"><span class="star">★</span> 5.0 <span style="font-weight:400;color:var(--text-light)">(61)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UK 2 -->
+        <div class="cabin-card reveal reveal-delay-1" data-location="uk">
+          <div class="cabin-img">
+            <img src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=700&q=80" alt="Fern Valley Retreat" loading="lazy" />
+            <div class="cabin-badge">🇬🇧 Lake District</div>
+            <div class="cabin-favorite" role="button" aria-label="Save to favourites">🤍</div>
+          </div>
+          <div class="cabin-info">
+            <div class="cabin-location">📍 Windermere, Cumbria, England</div>
+            <div class="cabin-name">Fern Valley Retreat</div>
+            <p class="cabin-desc">Hidden in a fold of the Lake District fells, this oak-framed cabin sits beside a tumbling beck. A wood-burning stove, copper bath, and no neighbours for miles.</p>
+            <div class="cabin-footer">
+              <div class="cabin-price">£320 <span>/ night</span></div>
+              <div class="cabin-rating"><span class="star">★</span> 4.96 <span style="font-weight:400;color:var(--text-light)">(148)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UK 3 -->
+        <div class="cabin-card reveal reveal-delay-2" data-location="uk">
+          <div class="cabin-img">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80" alt="Druid's Oak Cabin" loading="lazy" />
+            <div class="cabin-badge">🇬🇧 Wales</div>
+            <div class="cabin-favorite" role="button" aria-label="Save to favourites">🤍</div>
+          </div>
+          <div class="cabin-info">
+            <div class="cabin-location">📍 Brecon Beacons, Wales</div>
+            <div class="cabin-name">Druid's Oak Cabin</div>
+            <p class="cabin-desc">An ancient oak grove frames this remote Welsh cabin with stone walls and a moss-covered roof. A place where the forest feels alive and time moves slowly.</p>
+            <div class="cabin-footer">
+              <div class="cabin-price">£245 <span>/ night</span></div>
+              <div class="cabin-rating"><span class="star">★</span> 4.94 <span style="font-weight:400;color:var(--text-light)">(92)</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="amenities" id="amenities">
+    <div class="section-inner">
+      <div style="text-align:center;">
+        <span class="section-label reveal">What's Included</span>
+        <h2 class="section-title reveal reveal-delay-1">Every Cabin, Every Comfort</h2>
+        <p class="section-subtitle reveal reveal-delay-2" style="margin: 0 auto 4rem; max-width:520px;">We don't believe in half-measures. Every property in our collection is stocked with everything you need — and nothing you don't.</p>
+      </div>
+      <div class="amenities-grid">
+        <div class="amenity-card reveal">
+          <div class="amenity-icon">🔥</div>
+          <div class="amenity-name">Log Fireplace</div>
+          <p class="amenity-desc">Crackling wood fires and cast-iron stoves to keep you warm on cool forest evenings.</p>
+        </div>
+        <div class="amenity-card reveal reveal-delay-1">
+          <div class="amenity-icon">♨️</div>
+          <div class="amenity-name">Hot Tub</div>
+          <p class="amenity-desc">Private outdoor hot tubs set amongst the trees — perfect under a canopy of stars.</p>
+        </div>
+        <div class="amenity-card reveal reveal-delay-2">
+          <div class="amenity-icon">🥾</div>
+          <div class="amenity-name">Trail Access</div>
+          <p class="amenity-desc">Direct access to private and national hiking trails from your cabin door.</p>
+        </div>
+        <div class="amenity-card reveal reveal-delay-3">
+          <div class="amenity-icon">🛁</div>
+          <div class="amenity-name">Copper Soaking Tub</div>
+          <p class="amenity-desc">Hand-filled copper baths with locally sourced botanical products.</p>
+        </div>
+        <div class="amenity-card reveal">
+          <div class="amenity-icon">🍳</div>
+          <div class="amenity-name">Fully Equipped Kitchen</div>
+          <p class="amenity-desc">Chef-grade cookware, local produce hampers, and handwritten recipe cards.</p>
+        </div>
+        <div class="amenity-card reveal reveal-delay-1">
+          <div class="amenity-icon">🌐</div>
+          <div class="amenity-name">Satellite WiFi</div>
+          <p class="amenity-desc">Stay connected if you wish — or switch off entirely. The choice is yours.</p>
+        </div>
+        <div class="amenity-card reveal reveal-delay-2">
+          <div class="amenity-icon">🪵</div>
+          <div class="amenity-name">Wood Sauna</div>
+          <p class="amenity-desc">Scandinavian-style outdoor saunas available at select properties.</p>
+        </div>
+        <div class="amenity-card reveal reveal-delay-3">
+          <div class="amenity-icon">🌙</div>
+          <div class="amenity-name">Stargazing Deck</div>
+          <p class="amenity-desc">Purpose-built viewing decks in dark-sky areas, far from light pollution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-inner">
+      <div class="testimonials-header">
+        <span class="section-label reveal">Guest Stories</span>
+        <h2 class="section-title reveal reveal-delay-1">What Our Guests Say</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Real experiences from guests who found exactly what they were looking for — peace, beauty, and the deep breath they didn't know they needed.</p>
+      </div>
+      <div class="testimonials-track">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"I've stayed in five-star hotels around the world and nothing — nothing — compares to waking up in Pine Ridge Lodge with just the sound of the forest. Completely transformative."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Sarah M." />
+            </div>
+            <div>
+              <div class="author-name">Sarah M.</div>
+              <div class="author-meta">Pine Ridge Lodge · Washington, USA</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"The Thistle Wood Bothy was everything I dreamt a Scottish escape would be. We saw red squirrels every morning, heard nothing but wind and birdsong. We've already rebooked."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="James T." />
+            </div>
+            <div>
+              <div class="author-name">James T.</div>
+              <div class="author-meta">Thistle Wood Bothy · Cairngorms, Scotland</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"Fern Valley Retreat gave our family something screens never could. The kids built dens in the woods, we soaked in the tub at midnight, and we all remembered how to slow down."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80" alt="Emma and David R." />
+            </div>
+            <div>
+              <div class="author-name">Emma &amp; David R.</div>
+              <div class="author-meta">Fern Valley Retreat · Lake District, England</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="booking" id="booking">
+    <div class="section-inner">
+      <div class="booking-container">
+        <div class="booking-info">
+          <span class="section-label reveal">Reserve Your Stay</span>
+          <h2 class="section-title reveal reveal-delay-1">Begin Your<br>Forest Escape</h2>
+          <p class="section-subtitle reveal reveal-delay-2">Tell us when you'd like to arrive and we'll take care of everything else. All enquiries receive a personal response within 2 hours.</p>
+          <div class="booking-highlights reveal reveal-delay-3">
+            <div class="booking-highlight">
+              <div class="highlight-icon">🔓</div>
+              <div class="highlight-text">
+                <h4>Free Cancellation</h4>
+                <p>Cancel up to 14 days before arrival for a full refund.</p>
+              </div>
+            </div>
+            <div class="booking-highlight">
+              <div class="highlight-icon">💳</div>
+              <div class="highlight-text">
+                <h4>No Hidden Fees</h4>
+                <p>The price you see includes everything — no surprises.</p>
+              </div>
+            </div>
+            <div class="booking-highlight">
+              <div class="highlight-icon">🎁</div>
+              <div class="highlight-text">
+                <h4>Welcome Hamper</h4>
+                <p>Every stay includes a locally sourced welcome basket.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form reveal reveal-delay-2">
+          <h3>Check Availability</h3>
+          <p class="form-subtitle">Fill in the details below and we'll be in touch shortly.</p>
+          <form id="bookingForm" onsubmit="handleBooking(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" placeholder="James" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" placeholder="Wilson" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="james@example.com" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="checkin">Check-in Date</label>
+                <input type="date" id="checkin" required />
+              </div>
+              <div class="form-group">
+                <label for="checkout">Check-out Date</label>
+                <input type="date" id="checkout" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="location">Destination</label>
+                <select id="location" required>
+                  <option value="">Select a location</option>
+                  <optgroup label="🇺🇸 United States">
+                    <option value="us-wa">Washington State</option>
+                    <option value="us-nc">North Carolina</option>
+                    <option value="us-ca">California</option>
+                  </optgroup>
+                  <optgroup label="🇬🇧 United Kingdom">
+                    <option value="uk-scotland">Scottish Highlands</option>
+                    <option value="uk-lakedistrict">Lake District, England</option>
+                    <option value="uk-wales">Brecon Beacons, Wales</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="guests">Guests</label>
+                <select id="guests" required>
+                  <option value="">No. of guests</option>
+                  <option value="1">1 Guest</option>
+                  <option value="2">2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5–6 Guests</option>
+                  <option value="6">7–8 Guests</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="notes">Special Requests (optional)</label>
+              <textarea id="notes" placeholder="Anniversary celebration, dietary requirements, accessibility needs..."></textarea>
+            </div>
+            <button type="submit" class="form-submit" id="submitBtn">Check Availability &rarr;</button>
+            <p class="form-note">🔒 Your details are safe with us. We never share your information.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">Woodland<span style="color:var(--gold)">.</span></span>
+        <p class="footer-desc">Curating the world's finest forest retreats for those who know that the greatest luxury is silence, space, and the smell of pine.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Instagram">📷</a>
+          <a href="#" class="social-link" aria-label="Facebook">🌐</a>
+          <a href="#" class="social-link" aria-label="Pinterest">📌</a>
+          <a href="#" class="social-link" aria-label="Twitter / X">🐦</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#cabins">US Cabins</a></li>
+          <li><a href="#cabins">UK Cabins</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">How It Works</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Gift Vouchers</a></li>
+          <li><a href="#">List Your Property</a></li>
+          <li><a href="#">Help Centre</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <div class="contact-item">
+            <span class="icon">📧</span>
+            <span>hello@woodlandretreats.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="icon">📞</span>
+            <span>+1 (555) 234-5678<br>+44 (0)20 7946 0234</span>
+          </div>
+          <div class="contact-item">
+            <span class="icon">🕐</span>
+            <span>Mon–Sun, 8am–10pm<br>US Eastern / UK GMT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Woodland Retreats Ltd. All rights reserved.</span>
+      <ul class="footer-bottom-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Settings</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // ── Sticky nav
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ── Hero background pan-in effect
+    window.addEventListener('load', () => {
+      document.getElementById('heroBg').classList.add('loaded');
+    });
+
+    // ── Scroll reveal with IntersectionObserver
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ── Cabin location filter
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const cabinCards = document.querySelectorAll('.cabin-card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        cabinCards.forEach(card => {
+          const loc = card.dataset.location;
+          if (filter === 'all' || loc === filter) {
+            card.style.display = '';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+              });
+            });
+          } else {
+            card.style.transition = 'opacity 0.3s ease';
+            card.style.opacity = '0';
+            setTimeout(() => { card.style.display = 'none'; }, 300);
+          }
+        });
+      });
+    });
+
+    // ── Heart / favourite toggle
+    document.querySelectorAll('.cabin-favorite').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const isSaved = btn.textContent === '❤️';
+        btn.textContent = isSaved ? '🤍' : '❤️';
+        btn.style.transform = 'scale(1.35)';
+        setTimeout(() => { btn.style.transform = ''; }, 220);
+      });
+    });
+
+    // ── Date validation
+    const today = new Date().toISOString().split('T')[0];
+    const checkinInput = document.getElementById('checkin');
+    const checkoutInput = document.getElementById('checkout');
+    checkinInput.min = today;
+    checkoutInput.min = today;
+    checkinInput.addEventListener('change', function () {
+      checkoutInput.min = this.value;
+      if (checkoutInput.value && checkoutInput.value <= this.value) {
+        checkoutInput.value = '';
+      }
+    });
+
+    // ── Booking form submission
+    function handleBooking(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = '✓ Request Received!';
+      btn.style.background = 'var(--forest-light)';
+      btn.style.boxShadow = '0 4px 20px rgba(45,90,45,0.4)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Check Availability →';
+        btn.style.background = '';
+        btn.style.boxShadow = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>
